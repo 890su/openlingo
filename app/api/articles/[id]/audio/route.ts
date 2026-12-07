@@ -11,8 +11,6 @@ import {
   type WhisperWord,
 } from "@/lib/audio/align-timestamps";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-
 interface TranslationBlock {
   original: string;
   translated: string;
@@ -88,6 +86,7 @@ async function generateAudioInBackground(
       TTS_INSTRUCTIONS[targetLanguage] ||
       `Speak in ${targetLanguage} with clear, native pronunciation. Use a calm, measured pace suitable for language learners.`;
 
+    const openai = new OpenAI();
     const mp3 = await openai.audio.speech.create({
       model: "gpt-4o-mini-tts",
       voice: "coral",
@@ -201,6 +200,10 @@ export async function POST(
   }
 
   // Mark as generating immediately
+  if (!process.env.OPENAI_API_KEY || !process.env.R2_BUCKET_NAME) {
+    return NextResponse.json({ error: "Speech synthesis is not configured" }, { status: 503 });
+  }
+
   await db
     .update(article)
     .set({ audioUrl: "generating" })

@@ -28,8 +28,10 @@ export function useAudio() {
       method: "POST",
       body: JSON.stringify({ text, language }),
     });
+    if (!res.ok) return null;
     const data = await res.json();
-    urlCache.set(key, data.url!);
+    if (typeof data.url !== "string") return null;
+    urlCache.set(key, data.url);
     return data.url as string;
   }, []);
 
@@ -38,15 +40,17 @@ export function useAudio() {
     const nonce = nonceRef.current;
 
     setLoading(true);
-    let url: string;
+    let url: string | null;
     try {
       url = await fetchUrl(text, language);
+    } catch {
+      return;
     } finally {
       if (nonce === nonceRef.current) setLoading(false);
     }
 
     // Stale — a newer play() or stop() was called while we were fetching
-    if (nonce !== nonceRef.current) return;
+    if (!url || nonce !== nonceRef.current) return;
 
     const audio = new Audio(url);
     currentAudio.current = audio;
@@ -54,7 +58,7 @@ export function useAudio() {
   }, [stop, fetchUrl]);
 
   const prefetch = useCallback((texts: string[], language: string) => {
-    texts.forEach((text) => fetchUrl(text, language));
+    texts.forEach((text) => { void fetchUrl(text, language).catch(() => {}); });
   }, [fetchUrl]);
 
   return { play, stop, prefetch, loading };

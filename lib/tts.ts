@@ -10,8 +10,6 @@ import {
   langCodeToName,
 } from "@/lib/prompts";
 
-const openai = new OpenAI();
-
 export async function generateSpeech(
   text: string,
   language: string,
@@ -32,6 +30,7 @@ export async function generateSpeech(
   }
 
   // Generate with OpenAI TTS
+  const openai = new OpenAI();
   const target_language = langCodeToName[language] || "the target language";
   const ttsTemplate = getDefaultTemplate("tts-instructions");
   const instructions = interpolateTemplate(ttsTemplate, { target_language });

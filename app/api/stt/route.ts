@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 
-const openai = new OpenAI();
-
 export async function POST(request: NextRequest) {
+  if (!process.env.OPENAI_API_KEY) {
+    return NextResponse.json({ error: "Speech recognition is not configured" }, { status: 503 });
+  }
   const formData = await request.formData();
   const audio = formData.get("audio");
   const language = formData.get("language");
@@ -17,7 +18,7 @@ export async function POST(request: NextRequest) {
 
   const file = new File([audio], "recording.webm", { type: audio.type || "audio/webm" });
 
-  const transcription = await openai.audio.transcriptions.create({
+  const transcription = await new OpenAI().audio.transcriptions.create({
     model: "whisper-1",
     file,
     language,

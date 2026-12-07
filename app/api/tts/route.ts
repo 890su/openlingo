@@ -22,6 +22,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!process.env.OPENAI_API_KEY || !process.env.R2_BUCKET_NAME) {
+    return NextResponse.json({ error: "Speech synthesis is not configured" }, { status: 503 });
+  }
   const body = await request.json();
   const { text, language } = body;
 
