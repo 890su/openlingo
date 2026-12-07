@@ -2,7 +2,7 @@
 
 import { useChat } from "@ai-sdk/react";
 import type { UIMessage } from "@ai-sdk/react";
-import { DefaultChatTransport } from "ai";
+import { DefaultChatTransport, generateId } from "ai";
 import { useRef, useEffect, useState, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { ChatMessage } from "./chat-message";
@@ -48,7 +48,7 @@ export function ChatView({
   const [initialMessageIds] = useState(
     () => new Set((initialMessages ?? []).map((m) => m.id)),
   );
-  const [chatId] = useState(() => conversationId ?? crypto.randomUUID());
+  const [chatId] = useState(() => conversationId ?? generateId());
   const convIdRef = useRef<string | null>(conversationId ?? null);
 
   const transport = useMemo(
