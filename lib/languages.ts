@@ -45,6 +45,7 @@ export function getLanguageFlag(code: string): string {
 /** Language codes that have dictionary data available. */
 export const supportedLanguages: Record<string, string> = {
   en: "english",
+  pl: "polish",
   es: "spanish",
   de: "german",
   fr: "french",

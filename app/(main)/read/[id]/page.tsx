@@ -41,6 +41,7 @@ const langCodeMap: Record<string, string> = {
   mandarin: "zh",
   japanese: "ja",
   english: "en",
+  polish: "pl",
 };
 
 export default function ArticleReaderPage({

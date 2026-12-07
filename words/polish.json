@@ -1,0 +1,565 @@
+[
+  {
+    "word": "cześć",
+    "english_translation": "hello; goodbye",
+    "pos": "interjection",
+    "cefr_level": "A1",
+    "example_sentence_native": "Cześć, jak się masz?",
+    "example_sentence_english": "Hello, how are you?",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "dzień dobry",
+    "english_translation": "good morning; good afternoon",
+    "pos": "phrase",
+    "cefr_level": "A1",
+    "example_sentence_native": "Dzień dobry, pani Anno.",
+    "example_sentence_english": "Good morning, Ms Anna.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "do widzenia",
+    "english_translation": "goodbye",
+    "pos": "phrase",
+    "cefr_level": "A1",
+    "example_sentence_native": "Do widzenia, do jutra!",
+    "example_sentence_english": "Goodbye, see you tomorrow!",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "dziękuję",
+    "english_translation": "thank you",
+    "pos": "interjection",
+    "cefr_level": "A1",
+    "example_sentence_native": "Dziękuję za pomoc.",
+    "example_sentence_english": "Thank you for your help.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "proszę",
+    "english_translation": "please; here you are",
+    "pos": "interjection",
+    "cefr_level": "A1",
+    "example_sentence_native": "Proszę o wodę.",
+    "example_sentence_english": "Water, please.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "przepraszam",
+    "english_translation": "excuse me; I am sorry",
+    "pos": "interjection",
+    "cefr_level": "A1",
+    "example_sentence_native": "Przepraszam, gdzie jest dworzec?",
+    "example_sentence_english": "Excuse me, where is the station?",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "tak",
+    "english_translation": "yes",
+    "pos": "particle",
+    "cefr_level": "A1",
+    "example_sentence_native": "Tak, rozumiem.",
+    "example_sentence_english": "Yes, I understand.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "nie",
+    "english_translation": "no; not",
+    "pos": "particle",
+    "cefr_level": "A1",
+    "example_sentence_native": "Nie mam czasu.",
+    "example_sentence_english": "I do not have time.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "ja",
+    "english_translation": "I",
+    "pos": "pronoun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Ja też uczę się polskiego.",
+    "example_sentence_english": "I am learning Polish too.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "ty",
+    "english_translation": "you (informal singular)",
+    "pos": "pronoun",
+    "cefr_level": "A1",
+    "example_sentence_native": "A ty skąd jesteś?",
+    "example_sentence_english": "And where are you from?",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "my",
+    "english_translation": "we",
+    "pos": "pronoun",
+    "cefr_level": "A1",
+    "example_sentence_native": "My mieszkamy w Polsce.",
+    "example_sentence_english": "We live in Poland.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "być",
+    "english_translation": "to be",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Chcę być w domu.",
+    "example_sentence_english": "I want to be at home.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "mieć",
+    "english_translation": "to have",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Chcę mieć psa.",
+    "example_sentence_english": "I want to have a dog.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "mieszkać",
+    "english_translation": "to live; to reside",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Chcę mieszkać w Warszawie.",
+    "example_sentence_english": "I want to live in Warsaw.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "mówić",
+    "english_translation": "to speak",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Potrafię mówić po polsku.",
+    "example_sentence_english": "I can speak Polish.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "rozumieć",
+    "english_translation": "to understand",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Chcę rozumieć to pytanie.",
+    "example_sentence_english": "I want to understand this question.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "uczyć się",
+    "english_translation": "to learn; to study",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Lubię uczyć się języków.",
+    "example_sentence_english": "I like learning languages.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "czytać",
+    "english_translation": "to read",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Lubię czytać książki.",
+    "example_sentence_english": "I like reading books.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "pisać",
+    "english_translation": "to write",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Umiem pisać po polsku.",
+    "example_sentence_english": "I can write in Polish.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "pracować",
+    "english_translation": "to work",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Muszę dziś pracować.",
+    "example_sentence_english": "I have to work today.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "jeść",
+    "english_translation": "to eat",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Chcę jeść obiad.",
+    "example_sentence_english": "I want to eat lunch.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "pić",
+    "english_translation": "to drink",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Chcę pić wodę.",
+    "example_sentence_english": "I want to drink water.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "iść",
+    "english_translation": "to go; to walk",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Muszę iść do sklepu.",
+    "example_sentence_english": "I have to go to the shop.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "kupować",
+    "english_translation": "to buy",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Lubię kupować świeży chleb.",
+    "example_sentence_english": "I like buying fresh bread.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "dom",
+    "english_translation": "house; home",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "To jest mój dom.",
+    "example_sentence_english": "This is my house.",
+    "gender": "masculine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "mieszkanie",
+    "english_translation": "flat; apartment",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "To mieszkanie jest małe.",
+    "example_sentence_english": "This flat is small.",
+    "gender": "neuter",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "praca",
+    "english_translation": "work; job",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Moja praca jest ciekawa.",
+    "example_sentence_english": "My job is interesting.",
+    "gender": "feminine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "szkoła",
+    "english_translation": "school",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Moja szkoła jest blisko.",
+    "example_sentence_english": "My school is nearby.",
+    "gender": "feminine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "sklep",
+    "english_translation": "shop; store",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Ten sklep jest otwarty.",
+    "example_sentence_english": "This shop is open.",
+    "gender": "masculine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "dworzec",
+    "english_translation": "railway station",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Gdzie jest dworzec?",
+    "example_sentence_english": "Where is the railway station?",
+    "gender": "masculine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "bilet",
+    "english_translation": "ticket",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Mam bilet do Krakowa.",
+    "example_sentence_english": "I have a ticket to Krakow.",
+    "gender": "masculine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "pociąg",
+    "english_translation": "train",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Ten pociąg jedzie do Warszawy.",
+    "example_sentence_english": "This train goes to Warsaw.",
+    "gender": "masculine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "autobus",
+    "english_translation": "bus",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Autobus jest już tutaj.",
+    "example_sentence_english": "The bus is already here.",
+    "gender": "masculine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "woda",
+    "english_translation": "water",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Ta woda jest zimna.",
+    "example_sentence_english": "This water is cold.",
+    "gender": "feminine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "kawa",
+    "english_translation": "coffee",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Ta kawa jest dobra.",
+    "example_sentence_english": "This coffee is good.",
+    "gender": "feminine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "herbata",
+    "english_translation": "tea",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Herbata jest gorąca.",
+    "example_sentence_english": "The tea is hot.",
+    "gender": "feminine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "chleb",
+    "english_translation": "bread",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Ten chleb jest świeży.",
+    "example_sentence_english": "This bread is fresh.",
+    "gender": "masculine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "mleko",
+    "english_translation": "milk",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Mleko jest w lodówce.",
+    "example_sentence_english": "The milk is in the fridge.",
+    "gender": "neuter",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "obiad",
+    "english_translation": "lunch; main meal",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Obiad jest gotowy.",
+    "example_sentence_english": "Lunch is ready.",
+    "gender": "masculine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "rodzina",
+    "english_translation": "family",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Moja rodzina jest duża.",
+    "example_sentence_english": "My family is large.",
+    "gender": "feminine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "dziecko",
+    "english_translation": "child",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Dziecko czyta książkę.",
+    "example_sentence_english": "The child is reading a book.",
+    "gender": "neuter",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "książka",
+    "english_translation": "book",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Ta książka jest ciekawa.",
+    "example_sentence_english": "This book is interesting.",
+    "gender": "feminine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "język",
+    "english_translation": "language; tongue",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Polski to piękny język.",
+    "example_sentence_english": "Polish is a beautiful language.",
+    "gender": "masculine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "pytanie",
+    "english_translation": "question",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Mam jedno pytanie.",
+    "example_sentence_english": "I have one question.",
+    "gender": "neuter",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "dzisiaj",
+    "english_translation": "today",
+    "pos": "adverb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Dzisiaj pracuję w domu.",
+    "example_sentence_english": "Today I am working at home.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "jutro",
+    "english_translation": "tomorrow",
+    "pos": "adverb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Jutro mam wolny dzień.",
+    "example_sentence_english": "Tomorrow I have a day off.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "wczoraj",
+    "english_translation": "yesterday",
+    "pos": "adverb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Wczoraj byłem w pracy.",
+    "example_sentence_english": "Yesterday I was at work.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "gdzie",
+    "english_translation": "where",
+    "pos": "adverb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Gdzie mieszkasz?",
+    "example_sentence_english": "Where do you live?",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "dobry",
+    "english_translation": "good",
+    "pos": "adjective",
+    "cefr_level": "A1",
+    "example_sentence_native": "To jest dobry pomysł.",
+    "example_sentence_english": "This is a good idea.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "mały",
+    "english_translation": "small",
+    "pos": "adjective",
+    "cefr_level": "A1",
+    "example_sentence_native": "Ten dom jest mały.",
+    "example_sentence_english": "This house is small.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "duży",
+    "english_translation": "big; large",
+    "pos": "adjective",
+    "cefr_level": "A1",
+    "example_sentence_native": "Ten sklep jest duży.",
+    "example_sentence_english": "This shop is large.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "nowy",
+    "english_translation": "new",
+    "pos": "adjective",
+    "cefr_level": "A1",
+    "example_sentence_native": "Mam nowy telefon.",
+    "example_sentence_english": "I have a new phone.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "jeden",
+    "english_translation": "one",
+    "pos": "numeral",
+    "cefr_level": "A1",
+    "example_sentence_native": "Mam jeden bilet.",
+    "example_sentence_english": "I have one ticket.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "dwa",
+    "english_translation": "two",
+    "pos": "numeral",
+    "cefr_level": "A1",
+    "example_sentence_native": "Mam dwa bilety.",
+    "example_sentence_english": "I have two tickets.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "trzy",
+    "english_translation": "three",
+    "pos": "numeral",
+    "cefr_level": "A1",
+    "example_sentence_native": "Tu są trzy sklepy.",
+    "example_sentence_english": "There are three shops here.",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "ile",
+    "english_translation": "how much; how many",
+    "pos": "adverb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Ile kosztuje bilet?",
+    "example_sentence_english": "How much does a ticket cost?",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "kosztować",
+    "english_translation": "to cost",
+    "pos": "verb",
+    "cefr_level": "A1",
+    "example_sentence_native": "Ile może kosztować ten bilet?",
+    "example_sentence_english": "How much can this ticket cost?",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "imię",
+    "english_translation": "first name",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Mam na imię Anna.",
+    "example_sentence_english": "My name is Anna.",
+    "gender": "neuter",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "czas",
+    "english_translation": "time",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Mam czas na naukę.",
+    "example_sentence_english": "I have time to study.",
+    "gender": "masculine",
+    "useful_for_flashcard": true
+  },
+  {
+    "word": "pomoc",
+    "english_translation": "help",
+    "pos": "noun",
+    "cefr_level": "A1",
+    "example_sentence_native": "Dziękuję za pomoc.",
+    "example_sentence_english": "Thank you for your help.",
+    "gender": "feminine",
+    "useful_for_flashcard": true
+  }
+]

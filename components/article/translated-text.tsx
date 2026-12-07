@@ -249,6 +249,7 @@ export function TranslatedText({
     mandarin: "zh",
     japanese: "ja",
     english: "en",
+    polish: "pl",
   };
   const langCode =
     langCodeMap[targetLanguage.toLowerCase()] || targetLanguage.toLowerCase();

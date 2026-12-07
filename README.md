@@ -1,5 +1,53 @@
 # OpenLingo
 
+## Эта копия: английский, польский и запуск в Docker
+
+Исходный проект: https://github.com/pretzelai/openlingo. Пользовательская копия: https://github.com/890su/openlingo.
+
+Английский и польский доступны в onboarding и Settings → Learning Language.
+Активен один язык; переключение сохраняет карточки и расписание повторений другого языка.
+Карточки разделены по языку, а результаты уроков — по урокам. Общая активность аккаунта остаётся общей.
+Для русскоязычных начальных уроков выберите Native Language → Russian.
+Добавлены два стартовых блока A1 по три урока и девять упражнений каждый.
+Польский словарь содержит 60 оригинальных стартовых записей с примерами и английскими переводами
+(это формат словаря приложения, независимо от языка объяснений преподавателя).
+Это начальные материалы, а не полный курс или полный частотный словарь.
+
+Установка Bun, Node.js, PostgreSQL и npm-пакетов на сервер-хост не требуется.
+Используйте установленный Docker Engine с Compose:
+
+```sh
+cp example.env.server .env.server
+# Заполните POSTGRES_PASSWORD и BETTER_AUTH_SECRET случайными значениями.
+# Для POSTGRES_PASSWORD используйте hex, чтобы пароль был безопасен в URL.
+# Укажите BETTER_AUTH_BASE_URL (внешний HTTPS-адрес за reverse proxy).
+# ADMIN_EMAILS: email вашего аккаунта для выбора всех моделей.
+# Укажите ключи нужного AI-провайдера; озвучивание использует OPENAI_API_KEY.
+# Claude в этой версии использует LLM_PROXY_URL и LLM_PROXY_API_KEY.
+
+docker compose --env-file .env.server -f compose.server.yml config --quiet
+docker compose --env-file .env.server -f compose.server.yml --profile tools run --build --rm --no-deps check
+docker compose --env-file .env.server -f compose.server.yml up -d --build web
+docker compose --env-file .env.server -f compose.server.yml --profile tools run --rm seed
+docker compose --env-file .env.server -f compose.server.yml ps
+```
+
+Сначала база проходит healthcheck, затем отдельный контейнер выполняет миграции,
+после чего запускается приложение. Словари и уроки загружаются явной командой `seed`.
+Не запускайте `seed` повторно без необходимости: исходный загрузчик может дублировать блоки уроков.
+Сервис `check` проверяет новые словари/уроки настоящим парсером приложения и запускает TypeScript.
+
+Приложение доступно на loopback сервера: `127.0.0.1:3015`; PostgreSQL не публикует порт.
+Данные находятся в Docker-томе `openlingo_pgdata`. Для внешнего доступа нужен reverse proxy на сервере.
+Для временного доступа через SSH: `ssh -L 3015:127.0.0.1:3015 USER@SERVER`, затем откройте `http://localhost:3015`.
+При этом оставьте `BETTER_AUTH_BASE_URL=http://localhost:3015`.
+Пустые ключи Turnstile подходят для закрытой установки; для публичной регистрации настройте настоящую пару ключей.
+Публичный ключ Turnstile встраивается при сборке — после его изменения пересоберите образ.
+`GET /api/health` проверяет соединение с базой.
+
+Сборка и проверки контейнера требуют работающего Docker Engine; сама конфигурация не означает,
+что приложение уже развёрнуто. Первоначальный upstream-вариант запуска описан ниже.
+
 A free, open-source, AI-powered language learning platform. Practice through conversations with an AI tutor, interactive exercises, spaced repetition flashcards, and translated reading material — all in 15+ languages.
 
 Live version: [https://openlingo.dev](https://openlingo.dev)

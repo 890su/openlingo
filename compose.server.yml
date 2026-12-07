@@ -1,0 +1,69 @@
+name: openlingo
+
+x-app: &app
+  image: openlingo-local:latest
+  build:
+    context: .
+    args:
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
+  env_file: .env.server
+  environment:
+    DATABASE_URL: postgresql://lingo:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.server}@db:5432/lingo
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lingo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.server}
+      POSTGRES_DB: lingo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lingo -d lingo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["bun", "scripts/migrate.ts"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    <<: *app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${OPENLINGO_PORT:-3015}:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+
+  seed:
+    <<: *app
+    profiles: ["tools"]
+    restart: "no"
+    command: ["bun", "scripts/seed.ts"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  check:
+    image: openlingo-checks:latest
+    profiles: ["tools"]
+    build:
+      context: .
+      target: checks
+
+volumes:
+  pgdata:

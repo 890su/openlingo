@@ -1,0 +1,10 @@
+.git
+node_modules
+**/node_modules
+.next
+.env*
+*.tsbuildinfo
+refactor_cloudflare
+refactor_rust
+agent-docs
+*.log
