@@ -38,6 +38,8 @@ docker compose --env-file .env.server -f compose.server.yml ps
 Сервис `check` проверяет новые словари/уроки настоящим парсером приложения и запускает TypeScript.
 
 Приложение доступно на loopback сервера: `127.0.0.1:3015`; PostgreSQL не публикует порт.
+Для доступа из локальной сети задайте `OPENLINGO_BIND_ADDRESS` равным LAN-адресу сервера
+и укажите этот же адрес с портом в `BETTER_AUTH_BASE_URL`.
 Данные находятся в Docker-томе `openlingo_pgdata`. Для внешнего доступа нужен reverse proxy на сервере.
 Для временного доступа через SSH: `ssh -L 3015:127.0.0.1:3015 USER@SERVER`, затем откройте `http://localhost:3015`.
 При этом оставьте `BETTER_AUTH_BASE_URL=http://localhost:3015`.

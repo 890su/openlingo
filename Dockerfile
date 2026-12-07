@@ -14,6 +14,7 @@ COPY . .
 CMD ["sh", "-c", "bun run test:languages && ./node_modules/.bin/tsc --noEmit"]
 
 FROM dependencies AS build
+ENV NODE_OPTIONS=--max-old-space-size=768
 COPY . .
 ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=""
 ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
