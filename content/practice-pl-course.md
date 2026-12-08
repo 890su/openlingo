@@ -1,7 +1,7 @@
 ---
 id: "practice-polish-life-work"
-courseTitle: "Польский: практика для жизни и работы"
-description: "Практический вводный цикл: 6 тем, 12 уроков. Ориентировочная сложность, а не полный курс или подтверждение уровня. Оригинальные материалы: самостоятельное построение фраз и устная практика с самооценкой."
+courseTitle: "Polski: praktyka w życiu i pracy"
+description: "Praktyczny cykl: 6 tematów i 12 lekcji. Objaśnienia i polecenia po polsku; zdania do tłumaczenia po rosyjsku. Samodzielne budowanie zdań oraz wypowiedzi ustne z samooceną. Poziom jest orientacyjny; ukończenie cyklu nie potwierdza pełnego poziomu B1."
 sourceLanguage: "ru"
 targetLanguage: "pl"
 level: "B1"

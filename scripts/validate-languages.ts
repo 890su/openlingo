@@ -86,8 +86,8 @@ for (const { course, units } of programs) {
           assert(exercise.noAudio?.includes("sentence"));
         }
         if (exercise.type === "flashcard-review") {
-          assert(exercise.front.includes("самооценка"));
-          assert(exercise.back.includes("Возможный ответ"));
+          assert(exercise.front.includes(course.targetLanguage === "pl" ? "samoocena" : "самооценка"));
+          assert(exercise.back.includes(course.targetLanguage === "pl" ? "Przykładowa odpowiedź" : "Возможный ответ"));
         }
       }
     }
