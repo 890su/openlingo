@@ -3,6 +3,9 @@ import { readFileSync } from "node:fs";
 import { z } from "zod";
 import { supportedLanguages } from "../lib/languages";
 import { parseUnitMarkdown } from "../lib/content/unit-parser";
+import { loadLearningPrograms } from "../lib/content/learning-programs";
+import { getLessonTranslations, collectLessonWordPractice } from "../lib/content/lesson-translations";
+import { extractSrsWords } from "../lib/srs-words";
 
 const dictionarySchema = z.array(z.object({
   word: z.string().trim().min(1),
@@ -42,3 +45,52 @@ for (const language of ["en", "pl"]) {
   }
 }
 console.log(`Validated English and Polish lessons; ${polish.length} original Polish starter entries.`);
+
+const programs = loadLearningPrograms();
+for (const { course, units } of programs) {
+  assert.equal(units.length, 6, "A practice program must contain six topics");
+  assert.equal(new Set(units.map(u => u.parsed.id)).size, 6);
+  for (const { parsed: unit } of units) {
+    assert.equal(unit.lessons.length, 2);
+    for (const lesson of unit.lessons) {
+      assert(lesson.description && lesson.description.length > 100, "Missing learner explanation");
+      assert.deepEqual(lesson.exercises.map(e => e.type),
+        ["matching-pairs", "word-bank", "translation", "translation", "flashcard-review"]);
+      const translations = getLessonTranslations(lesson);
+      const tracked = collectLessonWordPractice(lesson, [
+        { exerciseIndex: 0, correct: true, userAnswer: "matched" },
+        { exerciseIndex: 1, correct: false, userAnswer: "wrong word order" },
+        { exerciseIndex: 2, correct: true, userAnswer: "[skipped]" },
+        { exerciseIndex: 4, correct: true, userAnswer: "Good" },
+      ]);
+      const bank = lesson.exercises[1];
+      assert.equal(bank.type, "word-bank");
+      const phrase = extractSrsWords(bank)[0];
+      assert.equal(tracked.filter(p => p.word === phrase).length, 1, "A repeated phrase must be reviewed once");
+      assert.equal(tracked.find(p => p.word === phrase)?.correct, false, "A later mistake must not be hidden by an earlier success");
+      for (const exercise of lesson.exercises) {
+        for (const word of extractSrsWords(exercise)) {
+          assert(translations.get(word.trim().toLowerCase()), `Review card without a translation: ${word}`);
+        }
+        if (exercise.type === "word-bank") {
+          const available = [...exercise.words];
+          for (const word of exercise.answer) {
+            const i = available.indexOf(word);
+            assert(i >= 0, `Cannot assemble answer: missing tile ${word}`);
+            available.splice(i, 1);
+          }
+          assert(available.length >= 2, "Expected distractor tiles");
+          assert(exercise.noAudio?.includes("text"), "Do not read a Russian prompt as the target language");
+        }
+        if (exercise.type === "translation") {
+          assert(exercise.noAudio?.includes("sentence"));
+        }
+        if (exercise.type === "flashcard-review") {
+          assert(exercise.front.includes("самооценка"));
+          assert(exercise.back.includes("Возможный ответ"));
+        }
+      }
+    }
+  }
+  console.log(`${course.courseTitle}: 6 topics, 12 lessons, 60 exercises; all review phrases translated.`);
+}

@@ -29,6 +29,7 @@ export async function seedContentFromFilesystem() {
     await db
       .insert(unit)
       .values({
+        id: p.id,
         courseId: p.courseId,
         title: p.title,
         description: p.description,

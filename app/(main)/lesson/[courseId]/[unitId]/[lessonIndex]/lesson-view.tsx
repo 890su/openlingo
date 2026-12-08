@@ -118,6 +118,12 @@ export function LessonView({
       <p className="text-sm text-lingo-text-light mb-1"><HoverableText text={unitTitle} language={targetLanguage} /></p>
       <h1 className="text-xl font-bold text-lingo-text mb-6"><HoverableText text={lessonTitle} language={targetLanguage} /></h1>
 
+      {lesson.description && (
+        <p className="mb-6 whitespace-pre-line rounded-xl border border-lingo-border bg-white p-4 text-sm leading-relaxed text-lingo-text-light">
+          {lesson.description}
+        </p>
+      )}
+
       {/* Exercise */}
       {!isComplete && (
         <ExerciseRenderer

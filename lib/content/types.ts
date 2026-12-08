@@ -24,6 +24,7 @@ export interface Unit {
  * The markdown is the single source of truth — DB columns mirror these for fast queries.
  */
 export interface ParsedUnitMeta {
+  id?: string;
   title: string;
   description: string;
   icon: string;

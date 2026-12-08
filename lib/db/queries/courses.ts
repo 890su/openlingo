@@ -164,7 +164,8 @@ export async function getCourseWithContent(
   const units = await db
     .select()
     .from(unit)
-    .where(and(...unitConditions));
+    .where(and(...unitConditions))
+    .orderBy(unit.createdAt, unit.id);
 
   return {
     id: courseRow.id,

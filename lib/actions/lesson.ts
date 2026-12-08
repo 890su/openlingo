@@ -12,10 +12,9 @@ import {
 import { eq, sql } from "drizzle-orm";
 import { requireSession } from "@/lib/auth-server";
 import { computeStreak } from "@/lib/game/streaks";
-import type { Exercise } from "@/lib/content/types";
 import { getUnitLessons } from "@/lib/content/loader";
 import { recordWordPractice } from "@/lib/actions/srs";
-import { extractSrsWords } from "@/lib/srs-words";
+import { collectLessonWordPractice } from "@/lib/content/lesson-translations";
 
 interface CompleteLessonInput {
   unitId: string;
@@ -84,17 +83,10 @@ export async function completeLesson(input: CompleteLessonInput) {
       const lessons = getUnitLessons(unitRow.markdown);
       const lesson = lessons[input.lessonIndex];
       if (lesson) {
-        for (const result of input.results) {
-          if (result.userAnswer === "[skipped]") continue;
-          const exercise = lesson.exercises[result.exerciseIndex] as Exercise | undefined;
-          if (!exercise) continue;
-          if (exercise.type === "flashcard-review") continue;
-          const words = extractSrsWords(exercise);
-          for (const w of words) {
-            srsPromises.push(
-              recordWordPractice(userId, w, unitRow.targetLanguage, "", result.correct)
-            );
-          }
+        for (const practice of collectLessonWordPractice(lesson, input.results)) {
+          srsPromises.push(recordWordPractice(
+            userId, practice.word, unitRow.targetLanguage, practice.translation, practice.correct,
+          ));
         }
       }
     } catch {

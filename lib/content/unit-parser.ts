@@ -68,6 +68,7 @@ export function parseUnitMarkdown(raw: string): ParsedUnit {
   });
 
   return {
+    id: typeof fm.id === "string" ? fm.id : undefined,
     title: fm.unitTitle ?? fm.title ?? "Untitled",
     description: fm.description ?? "",
     icon: fm.icon ?? "📘",

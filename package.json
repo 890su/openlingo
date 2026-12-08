@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:languages": "bun scripts/validate-languages.ts",
+    "content:practice": "bun scripts/import-learning-programs.ts",
     "db:generate": "bun --env-file=.env.local drizzle-kit generate",
     "db:migrate": "bun --env-file=.env.local scripts/migrate.ts",
     "db:push": "bun --env-file=.env.local drizzle-kit push --force",
