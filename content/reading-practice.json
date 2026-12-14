@@ -1,0 +1,535 @@
+{
+  "version": 1,
+  "articles": [
+    {
+      "id": "en-a-day-at-work",
+      "language": "en",
+      "level": "A2",
+      "title": "English · A day at work",
+      "blocks": [
+        {
+          "original": "Анна работает в небольшой компании в Польше. Она начинает в девять. Каждое утро она проверяет сообщения и составляет короткий план. Сегодня у неё три задачи: позвонить клиенту, проверить заказ и отправить отчёт. Она не пытается делать всё одновременно.",
+          "translated": "Anna works for a small company in Poland. She starts at nine. Every morning, she checks her messages and makes a short plan. Today, she has three tasks: call a customer, check an order and send a report. She does not try to do everything at the same time."
+        },
+        {
+          "original": "В десять коллега просит её о помощи. Анна говорит: «Я могу помочь после обеда. Сначала мне нужно закончить отчёт». Коллега соглашается. Они договариваются о встрече в два часа и записывают время.",
+          "translated": "At ten, a colleague asks her for help. Anna says, 'I can help after lunch. First, I need to finish the report.' Her colleague agrees. They arrange to meet at two and write down the time."
+        },
+        {
+          "original": "Перед уходом Анна проверяет свой план. Отчёт готов, но она ещё ждёт ответа клиента. Она оставляет заметку на завтра, чтобы ничего не забыть.",
+          "translated": "Before she leaves, Anna checks her plan. The report is ready, but she is still waiting for the customer to reply. She leaves a note for tomorrow so she does not forget anything."
+        },
+        {
+          "original": "Практика: какие три задачи у Анны? Почему она не может помочь сразу? Расскажите вслух о трёх своих задачах. Используйте: First, I need to…; I can… after…; I'm still waiting for… .",
+          "translated": "Practice: What are Anna's three tasks? Why can't she help immediately? Say three sentences about your own tasks. Use: First, I need to…; I can… after…; I'm still waiting for… ."
+        }
+      ]
+    },
+    {
+      "id": "en-changing-a-meeting",
+      "language": "en",
+      "level": "A2",
+      "title": "English · Can we change the meeting?",
+      "blocks": [
+        {
+          "original": "У Марка встреча с клиентом в понедельник утром. В воскресенье он узнаёт, что его поезд придёт позже. Он решает написать клиенту сразу, чтобы у них было время изменить планы.",
+          "translated": "Mark has a meeting with a customer on Monday morning. On Sunday, he learns that his train will arrive late. He decides to write to the customer immediately, so they have time to change their plans."
+        },
+        {
+          "original": "Он пишет: «Я не могу быть у вас в десять. Можем перенести встречу на два часа? Если понедельник вам не подходит, я свободен во вторник утром». Он называет два конкретных варианта и ждёт ответа.",
+          "translated": "He writes, 'I can't be at your office at ten. Can we move the meeting to two? If Monday doesn't work for you, I'm free on Tuesday morning.' He offers two clear options and waits for a reply."
+        },
+        {
+          "original": "Клиенту подходит вторник. Марк подтверждает день и время и просит адрес офиса. В понедельник вечером он проверяет маршрут. Теперь оба знают, когда и где встретятся.",
+          "translated": "Tuesday works for the customer. Mark confirms the day and time and asks for the office address. On Monday evening, he checks the route. Now they both know when and where they will meet."
+        },
+        {
+          "original": "Практика: почему Марк меняет встречу? Какие варианты он предлагает? Представьте, что вы не можете прийти завтра. Вслух объясните проблему, предложите другое время и попросите подтвердить его.",
+          "translated": "Practice: Why does Mark change the meeting? What options does he offer? Imagine you can't come tomorrow. Explain the problem aloud, offer another time and ask the other person to confirm it."
+        }
+      ]
+    },
+    {
+      "id": "en-a-delivery-problem",
+      "language": "en",
+      "level": "A2",
+      "title": "English · A problem with a delivery",
+      "blocks": [
+        {
+          "original": "Лиза заказала стул для своего домашнего офиса. Посылка пришла в среду, но внутри оказалась не та модель. Вместо того чтобы сразу отправлять её назад, она проверяет номер заказа и делает фотографии.",
+          "translated": "Lisa ordered a chair for her home office. The package arrived on Wednesday, but it contained the wrong model. Before sending it back, she checks the order number and takes some photos."
+        },
+        {
+          "original": "Она пишет в магазин: «Есть проблема с моей доставкой. Я получила не ту модель. Не могли бы вы проверить заказ? Я могу отправить фотографии». Она добавляет номер заказа, чтобы сотрудник мог быстро найти нужные данные.",
+          "translated": "She writes to the shop, 'There's a problem with my delivery. I received the wrong model. Could you check the order? I can send you photos.' She adds the order number so the employee can find the details quickly."
+        },
+        {
+          "original": "Сотрудник извиняется и предлагает замену. Он объясняет, как вернуть стул, и обещает сообщить дату новой доставки к пятнице. Лиза спрашивает: «Мне нужно что-нибудь оплачивать?» — и сохраняет переписку.",
+          "translated": "The employee apologises and offers a replacement. He explains how to return the chair and promises to confirm the new delivery date by Friday. Lisa asks, 'Do I need to pay anything?' and saves the messages."
+        },
+        {
+          "original": "Практика: что Лиза проверяет перед обращением? Что обещает магазин? Опишите похожую проблему в четырёх фразах: что заказали, что получили, чего хотите и какой срок вам нужен.",
+          "translated": "Practice: What does Lisa check before contacting the shop? What does the shop promise? Describe a similar problem in four sentences: what you ordered, what you received, what you want and when you need it."
+        }
+      ]
+    },
+    {
+      "id": "en-a-new-colleague",
+      "language": "en",
+      "level": "A2",
+      "title": "English · Talking to a new colleague",
+      "blocks": [
+        {
+          "original": "В первый рабочий день Том знакомится с Евой. Он может читать по-английски, но ему трудно быстро отвечать. Вместо длинного рассказа он начинает с двух простых фраз: «Я живу недалеко отсюда. Раньше я работал в маленькой команде».",
+          "translated": "On his first day at work, Tom meets Eva. He can read in English, but he finds it difficult to answer quickly. Instead of giving a long introduction, he starts with two simple sentences: 'I live near here. I worked in a small team before.'"
+        },
+        {
+          "original": "Ева спрашивает, чем ему нравится заниматься. Том рассказывает о прогулках и задаёт встречный вопрос. Когда он не понимает одно слово, он говорит: «Не могли бы вы объяснить это на примере?» Ева отвечает медленнее.",
+          "translated": "Eva asks what he likes doing. Tom talks about walking and asks her a question in return. When he does not understand a word, he says, 'Could you explain that with an example?' Eva answers more slowly."
+        },
+        {
+          "original": "Разговор длится всего несколько минут. Том не использует сложные выражения, но они узнают друг о друге больше. Позже он записывает три фразы, которые помогли ему в разговоре, и произносит их снова.",
+          "translated": "The conversation lasts only a few minutes. Tom does not use complicated expressions, but they learn more about each other. Later, he writes down three phrases that helped him during the conversation and says them again."
+        },
+        {
+          "original": "Практика: как Том начинает разговор? Как он просит помощь? Представьтесь вслух в трёх фразах и задайте два вопроса новому коллеге.",
+          "translated": "Practice: How does Tom start the conversation? How does he ask for help? Introduce yourself aloud in three sentences and ask a new colleague two questions."
+        }
+      ]
+    },
+    {
+      "id": "pl-priorytety-w-pracy",
+      "language": "pl",
+      "level": "B1",
+      "title": "Polski · Jak ustalić priorytety w pracy",
+      "blocks": [
+        {
+          "original": "Утром Катажина получает два срочных поручения. Один клиент ждёт предложение, другой просит подтвердить доставку. Прежде чем начать, она спрашивает руководителя, какая задача важнее и к какому времени нужен результат.",
+          "translated": "Rano Katarzyna otrzymuje dwa pilne zadania. Jeden klient czeka na ofertę, a drugi prosi o potwierdzenie dostawy. Zanim zacznie pracę, pyta przełożonego, które zadanie jest ważniejsze i do której godziny potrzebny jest wynik."
+        },
+        {
+          "original": "Оказывается, предложение можно отправить завтра, а доставку нужно подтвердить сегодня. Катажина говорит: «В таком случае сначала проверю детали заказа. Если получу ответ со склада до полудня, успею сообщить клиенту». Она записывает договорённость, чтобы позже к ней вернуться.",
+          "translated": "Okazuje się, że ofertę można wysłać jutro, natomiast dostawę trzeba potwierdzić dzisiaj. Katarzyna mówi: 'W takim razie najpierw sprawdzę szczegóły zamówienia. Jeśli otrzymam odpowiedź z magazynu przed południem, zdążę poinformować klienta'. Zapisuje ustalenia, żeby móc do nich później wrócić."
+        },
+        {
+          "original": "Ответ задерживается, поэтому она не обещает клиенту точную дату. Она объясняет, какую информацию ещё проверяет, и указывает, когда свяжется снова. Так клиент знает, что происходит, а Катажина не даёт обещания, которое не может выполнить.",
+          "translated": "Odpowiedź się opóźnia, dlatego nie obiecuje klientowi konkretnej daty. Wyjaśnia, jakie informacje jeszcze sprawdza, i podaje termin kolejnego kontaktu. Dzięki temu klient wie, co się dzieje, a Katarzyna nie składa obietnicy, której nie może dotrzymać."
+        },
+        {
+          "original": "Практика: почему Катажина сначала уточняет приоритет? Как она объясняет задержку? Расскажите вслух, что вы сделали бы, получив две срочные задачи. Укажите приоритет, условие и следующий шаг.",
+          "translated": "Ćwiczenie: Dlaczego Katarzyna najpierw ustala priorytet? Jak wyjaśnia opóźnienie? Powiedz na głos, co zrobisz po otrzymaniu dwóch pilnych zadań. Podaj priorytet, warunek i następny krok."
+        }
+      ]
+    },
+    {
+      "id": "pl-zmiana-terminu",
+      "language": "pl",
+      "level": "B1",
+      "title": "Polski · Zmiana terminu przez telefon",
+      "blocks": [
+        {
+          "original": "У Павла запланирована встреча во вторник. В понедельник он узнаёт о задержке доставки материалов, которые нужны для разговора. Он звонит партнёрше, чтобы объяснить ситуацию и предложить новую дату.",
+          "translated": "Paweł ma zaplanowane spotkanie na wtorek. W poniedziałek dowiaduje się o opóźnieniu dostawy materiałów potrzebnych do rozmowy. Dzwoni do partnerki biznesowej, żeby wyjaśnić sytuację i zaproponować nowy termin."
+        },
+        {
+          "original": "Он говорит: «Я звоню по поводу завтрашней встречи. Из-за задержки мне нужно больше времени на подготовку. Вам подошёл бы четверг утром?» Собеседница просит уточнить время. Павел предлагает десять часов, но готов подстроиться.",
+          "translated": "Mówi: 'Dzwonię w sprawie jutrzejszego spotkania. Z powodu opóźnienia potrzebuję więcej czasu na przygotowanie. Czy odpowiadałby pani czwartek rano?'. Rozmówczyni prosi o dokładną godzinę. Paweł proponuje dziesiątą, ale jest gotów się dostosować."
+        },
+        {
+          "original": "Собеседница соглашается на четверг, но просит начать на полчаса позже. Павел подтверждает: «Значит, встречаемся в четверг в половине одиннадцатого. Отправлю короткое подтверждение по электронной почте». В сообщении он повторяет дату, время и цель встречи.",
+          "translated": "Rozmówczyni zgadza się na czwartek, ale prosi o rozpoczęcie pół godziny później. Paweł potwierdza: 'Czyli spotykamy się w czwartek o dziesiątej trzydzieści. Wyślę krótkie potwierdzenie pocztą elektroniczną'. W wiadomości powtarza datę, godzinę i cel spotkania."
+        },
+        {
+          "original": "Практика: что стало причиной переноса? На какое время в итоге договорились? Сыграйте обе стороны разговора. Объясните причину, предложите другой вариант и подведите итог.",
+          "translated": "Ćwiczenie: Co było przyczyną zmiany terminu? Na którą godzinę ostatecznie się umówili? Odegraj obie strony rozmowy. Wyjaśnij przyczynę, zaproponuj inną możliwość i podsumuj ustalenia."
+        }
+      ]
+    },
+    {
+      "id": "pl-usterka-w-mieszkaniu",
+      "language": "pl",
+      "level": "B1",
+      "title": "Polski · Zgłoszenie usterki w mieszkaniu",
+      "blocks": [
+        {
+          "original": "В среду вечером в квартире Марты перестаёт работать отопление. Она проверяет настройки, но температура не меняется. Утром она связывается с владельцем квартиры. Вместо общих жалоб она подробно описывает, когда заметила проблему и что уже проверила.",
+          "translated": "W środę wieczorem w mieszkaniu Marty przestaje działać ogrzewanie. Sprawdza ustawienia, ale temperatura się nie zmienia. Rano kontaktuje się z właścicielem mieszkania. Zamiast ogólnych skarg dokładnie opisuje, kiedy zauważyła problem i co już sprawdziła."
+        },
+        {
+          "original": "Она говорит: «Со вчерашнего вечера отопление не работает, хотя настройки правильные. Можно договориться о конкретном сроке визита специалиста? Сегодня я дома после четырёх». Владелец просит фотографии панели управления и обещает связаться с сервисом.",
+          "translated": "Mówi: 'Od wczorajszego wieczoru ogrzewanie nie działa, mimo że ustawienia są prawidłowe. Czy można ustalić konkretny termin wizyty fachowca? Dzisiaj jestem w domu po szesnastej'. Właściciel prosi o zdjęcia panelu sterowania i obiecuje skontaktować się z serwisem."
+        },
+        {
+          "original": "Через час Марта получает предложение визита на следующий день. Она подтверждает время и спрашивает, нужно ли дополнительно подготовить что-то к ремонту. После разговора записывает договорённости. Если специалист задержится, у неё есть номер, по которому можно связаться.",
+          "translated": "Po godzinie Marta otrzymuje propozycję wizyty na następny dzień. Potwierdza godzinę i pyta, czy trzeba coś dodatkowo przygotować do naprawy. Po rozmowie zapisuje ustalenia. Jeśli fachowiec się spóźni, ma numer, pod którym może się skontaktować."
+        },
+        {
+          "original": "Практика: какие сведения помогают владельцу понять проблему? Почему Марта указывает, когда она дома? Сообщите вслух о проблеме с интернетом или водой. Назовите симптомы, длительность и желаемый следующий шаг.",
+          "translated": "Ćwiczenie: Jakie informacje pomagają właścicielowi zrozumieć problem? Dlaczego Marta podaje, kiedy jest w domu? Zgłoś na głos problem z internetem albo wodą. Podaj objawy, czas trwania problemu i oczekiwany następny krok."
+        }
+      ]
+    },
+    {
+      "id": "pl-rozmowa-z-klientem",
+      "language": "pl",
+      "level": "B1",
+      "title": "Polski · Rozmowa z niezadowolonym klientem",
+      "blocks": [
+        {
+          "original": "Клиент звонит в фирму, потому что не получил ответа на своё сообщение. Сотрудник сначала даёт ему описать ситуацию и не перебивает. Затем кратко повторяет главное, чтобы убедиться, что правильно понял причину недовольства.",
+          "translated": "Klient dzwoni do firmy, ponieważ nie otrzymał odpowiedzi na swoją wiadomość. Pracownik najpierw pozwala mu opisać sytuację i nie przerywa. Następnie krótko powtarza najważniejsze informacje, żeby upewnić się, że dobrze zrozumiał przyczynę niezadowolenia."
+        },
+        {
+          "original": "Он говорит: «Я понимаю, что ожидание для вас неудобно. Я правильно понимаю, что вам нужно подтверждение ещё сегодня?» Клиент уточняет, что ему важно знать дату реализации заказа. Сотрудник проверяет доступные данные и открыто говорит, чего пока не знает.",
+          "translated": "Mówi: 'Rozumiem, że czekanie jest dla pana kłopotliwe. Czy dobrze rozumiem, że potrzebuje pan potwierdzenia jeszcze dzisiaj?'. Klient wyjaśnia, że zależy mu na poznaniu terminu realizacji zamówienia. Pracownik sprawdza dostępne dane i otwarcie mówi, czego jeszcze nie wie."
+        },
+        {
+          "original": "В конце они договариваются о конкретном следующем шаге: сотрудник свяжется со складом и перезвонит до трёх. Он повторяет номер телефона и записывает срок. Даже если не получит всех данных, в назначенное время сообщит клиенту, что удалось выяснить.",
+          "translated": "Na koniec ustalają konkretny następny krok: pracownik skontaktuje się z magazynem i oddzwoni do piętnastej. Powtarza numer telefonu i zapisuje termin. Nawet jeśli nie otrzyma wszystkich danych, o umówionej godzinie poinformuje klienta, co udało się ustalić."
+        },
+        {
+          "original": "Практика: как сотрудник проверяет понимание? Какое обещание он даёт? Составьте вслух ответ недовольному клиенту из четырёх реплик: признание трудности, уточнение, действие и срок.",
+          "translated": "Ćwiczenie: Jak pracownik sprawdza, czy dobrze rozumie klienta? Jaką składa obietnicę? Ułóż na głos odpowiedź dla niezadowolonego klienta z czterech wypowiedzi: okazanie zrozumienia, pytanie wyjaśniające, działanie i termin."
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "language": "en",
+      "word": "I live in Poland.",
+      "translation": "Я живу в Польше.",
+      "english": "I live in Poland.",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "I work with customers.",
+      "translation": "Я работаю с клиентами.",
+      "english": "I work with customers.",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "Where do you work?",
+      "translation": "Где вы работаете?",
+      "english": "Where do you work?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "Do you work from home?",
+      "translation": "Вы работаете из дома?",
+      "english": "Do you work from home?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "Could you say that again?",
+      "translation": "Не могли бы вы повторить?",
+      "english": "Could you say that again?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "Could you speak more slowly?",
+      "translation": "Не могли бы вы говорить медленнее?",
+      "english": "Could you speak more slowly?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "I need some help with this form.",
+      "translation": "Мне нужна помощь с этой формой.",
+      "english": "I need some help with this form.",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "Could you help me with this task?",
+      "translation": "Не могли бы вы помочь мне с этой задачей?",
+      "english": "Could you help me with this task?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "Are you free on Friday?",
+      "translation": "Вы свободны в пятницу?",
+      "english": "Are you free on Friday?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "Can we meet at ten?",
+      "translation": "Можем встретиться в десять?",
+      "english": "Can we meet at ten?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "I can't come on Monday.",
+      "translation": "Я не могу прийти в понедельник.",
+      "english": "I can't come on Monday.",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "Can we move the meeting to Tuesday?",
+      "translation": "Можем перенести встречу на вторник?",
+      "english": "Can we move the meeting to Tuesday?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "What do I need to do first?",
+      "translation": "Что мне нужно сделать сначала?",
+      "english": "What do I need to do first?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "When do you need the report?",
+      "translation": "Когда вам нужен отчёт?",
+      "english": "When do you need the report?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "I'm working on the order now.",
+      "translation": "Сейчас я работаю над заказом.",
+      "english": "I'm working on the order now.",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "I've finished the first part.",
+      "translation": "Я закончил первую часть.",
+      "english": "I've finished the first part.",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "There's a problem with the delivery.",
+      "translation": "Есть проблема с доставкой.",
+      "english": "There's a problem with the delivery.",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "The printer doesn't work.",
+      "translation": "Принтер не работает.",
+      "english": "The printer doesn't work.",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "Yesterday I worked from home.",
+      "translation": "Вчера я работал из дома.",
+      "english": "Yesterday I worked from home.",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "I called the customer and sent the report.",
+      "translation": "Я позвонил клиенту и отправил отчёт.",
+      "english": "I called the customer and sent the report.",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "I'd like to make an appointment.",
+      "translation": "Я хотел бы записаться на приём.",
+      "english": "I'd like to make an appointment.",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "Is Friday morning available?",
+      "translation": "Есть свободное время в пятницу утром?",
+      "english": "Is Friday morning available?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "Could you explain what I need to do?",
+      "translation": "Не могли бы вы объяснить, что мне нужно сделать?",
+      "english": "Could you explain what I need to do?",
+      "level": "A2"
+    },
+    {
+      "language": "en",
+      "word": "I can finish the report by Friday.",
+      "translation": "Я могу закончить отчёт к пятнице.",
+      "english": "I can finish the report by Friday.",
+      "level": "A2"
+    },
+    {
+      "language": "pl",
+      "word": "Mieszkam w Polsce od dwóch lat.",
+      "translation": "Я живу в Польше два года.",
+      "english": "I have lived in Poland for two years.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Pracuję z klientami, dlatego często rozmawiam przez telefon.",
+      "translation": "Я работаю с клиентами, поэтому часто разговариваю по телефону.",
+      "english": "I work with customers, so I often speak on the phone.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "A jak długo pracujesz w tej firmie?",
+      "translation": "А как давно ты работаешь в этой компании?",
+      "english": "And how long have you worked for this company?",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Co najbardziej podoba ci się w tej pracy?",
+      "translation": "Что тебе больше всего нравится в этой работе?",
+      "english": "What do you like most about this job?",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Czy dobrze rozumiem, że termin mija w piątek?",
+      "translation": "Я правильно понимаю, что срок истекает в пятницу?",
+      "english": "Do I understand correctly that the deadline is Friday?",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Co dokładnie oznacza to sformułowanie?",
+      "translation": "Что именно означает эта формулировка?",
+      "english": "What exactly does this wording mean?",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Chodzi mi o to, że potrzebujemy więcej czasu.",
+      "translation": "Я имею в виду, что нам нужно больше времени.",
+      "english": "What I mean is that we need more time.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Innymi słowy, musimy zmienić plan.",
+      "translation": "Другими словами, мы должны изменить план.",
+      "english": "In other words, we have to change the plan.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Dzwonię w sprawie jutrzejszego spotkania.",
+      "translation": "Я звоню по поводу завтрашней встречи.",
+      "english": "I'm calling about tomorrow's meeting.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Czy pasuje państwu godzina dziesiąta?",
+      "translation": "Вам (нескольким людям) подходит десять часов?",
+      "english": "Does ten o'clock suit you?",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Z powodu opóźnienia musimy przełożyć spotkanie.",
+      "translation": "Из-за задержки мы должны перенести встречу.",
+      "english": "Because of the delay, we have to reschedule the meeting.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Czy możemy spotkać się we wtorek zamiast w poniedziałek?",
+      "translation": "Можем встретиться во вторник вместо понедельника?",
+      "english": "Can we meet on Tuesday instead of Monday?",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Na czym dokładnie polega to zadanie?",
+      "translation": "В чём именно состоит эта задача?",
+      "english": "What exactly does this task involve?",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Które zadanie jest teraz najważniejsze?",
+      "translation": "Какая задача сейчас самая важная?",
+      "english": "Which task is the most important now?",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Udało mi się zakończyć pierwszą część.",
+      "translation": "Мне удалось закончить первую часть.",
+      "english": "I managed to finish the first part.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Wciąż czekam na potwierdzenie od klienta.",
+      "translation": "Я всё ещё жду подтверждения от клиента.",
+      "english": "I'm still waiting for confirmation from the customer.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Od wczoraj nie działa ogrzewanie w mieszkaniu.",
+      "translation": "Со вчерашнего дня в квартире не работает отопление.",
+      "english": "The heating in the flat has not worked since yesterday.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Problem nadal występuje, mimo że urządzenie zostało sprawdzone.",
+      "translation": "Проблема сохраняется, хотя устройство проверили.",
+      "english": "The problem still occurs even though the device has been checked.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Rozumiem, że ta sytuacja jest dla pana kłopotliwa.",
+      "translation": "Понимаю, что эта ситуация для вас (мужчины) затруднительна.",
+      "english": "I understand that this situation is difficult for you.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Proszę opisać, co dokładnie się wydarzyło.",
+      "translation": "Пожалуйста, опишите, что именно произошло.",
+      "english": "Please describe exactly what happened.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Proszę powiedzieć, jakich dokumentów brakuje.",
+      "translation": "Скажите, пожалуйста, каких документов не хватает.",
+      "english": "Please tell me which documents are missing.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Czy można przesłać je pocztą elektroniczną?",
+      "translation": "Можно отправить их электронной почтой?",
+      "english": "Can they be sent by email?",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Proponuję zmienić kolejność zadań, ponieważ termin jest krótki.",
+      "translation": "Предлагаю изменить порядок задач, потому что срок короткий.",
+      "english": "I suggest changing the order of the tasks because time is short.",
+      "level": "B1"
+    },
+    {
+      "language": "pl",
+      "word": "Jeśli otrzymamy potwierdzenie dzisiaj, zdążymy na czas.",
+      "translation": "Если получим подтверждение сегодня, успеем вовремя.",
+      "english": "If we receive confirmation today, we will finish on time.",
+      "level": "B1"
+    }
+  ]
+}
