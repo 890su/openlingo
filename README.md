@@ -107,6 +107,16 @@ docker compose --env-file .env.server -f compose.server.yml logs --tail 30 tunne
 Контейнер туннеля читает конфигурацию от UID/GID 1000 по умолчанию;
 при другом владельце файлов задайте `CLOUDFLARED_UID` и `CLOUDFLARED_GID` в `.env.server`.
 
+Google-вход требует отдельного OAuth-клиента Google Cloud типа Web application.
+В Google Auth Platform → Clients укажите Authorized JavaScript origin
+`https://lingo.sekond.pl` и Authorized redirect URI
+`https://lingo.sekond.pl/api/auth/callback/google`.
+Добавьте Client ID и Client Secret в `GOOGLE_CLIENT_ID` и `GOOGLE_CLIENT_SECRET`
+серверного `.env.server`, затем пересоздайте сервис `web`.
+Эти значения не относятся к `GOOGLE_AI_API_KEY`; секрет OAuth не хранится в Git.
+Настройка Google Cloud должна включать экран согласия и подходящую аудиторию;
+при тестовом режиме добавьте аккаунты, которым разрешён вход, в Test users.
+
 Сборка и проверки контейнера требуют работающего Docker Engine; сама конфигурация не означает,
 что приложение уже развёрнуто. Первоначальный upstream-вариант запуска описан ниже.
 

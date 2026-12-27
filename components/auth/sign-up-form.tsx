@@ -61,10 +61,19 @@ export function SignUpForm({ redirectUrl }: SignUpFormProps) {
   async function handleGoogleSignIn() {
     setError("");
     setGoogleLoading(true);
-    await signIn.social({
-      provider: "google",
-      callbackURL: destination,
-    });
+    try {
+      const result = await signIn.social({
+        provider: "google",
+        callbackURL: destination,
+      });
+      if (result.error) {
+        setError("Google sign-in is currently unavailable. Please create an account with email.");
+      }
+    } catch {
+      setError("Could not start Google sign-in. Please try again.");
+    } finally {
+      setGoogleLoading(false);
+    }
   }
 
   return (
