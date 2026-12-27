@@ -1,36 +1,37 @@
 import { GoogleGenAI } from "@google/genai";
 import OpenAI from "openai";
-import { DEFAULT_AI_MODEL } from "../constants";
+import { DEFAULT_GOOGLE_MODEL, DEFAULT_OPENAI_MODEL } from "../constants";
 import { getCefrGuidelines } from "./cefr-guidelines";
 import type { TranslationBlock } from "./types";
 
 let geminiClient: GoogleGenAI | null = null;
 function getGemini() {
-  if (!geminiClient && process.env.GOOGLE_AI_API_KEY) {
-    geminiClient = new GoogleGenAI({ apiKey: process.env.GOOGLE_AI_API_KEY });
+  const apiKey = process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY;
+  if (!geminiClient && apiKey) {
+    geminiClient = new GoogleGenAI({ apiKey });
   }
   return geminiClient;
 }
 
 async function generateText(prompt: string, json = false): Promise<string | undefined> {
+  const gemini = getGemini();
+  if (gemini) {
+    const response = await gemini.models.generateContent({
+      model: DEFAULT_GOOGLE_MODEL,
+      contents: prompt,
+      ...(json ? { config: { responseMimeType: "application/json" } } : {}),
+    });
+    return response.text;
+  }
   if (process.env.OPENAI_API_KEY) {
     const response = await new OpenAI().chat.completions.create({
-      model: DEFAULT_AI_MODEL,
+      model: DEFAULT_OPENAI_MODEL,
       messages: [{ role: "user", content: prompt }],
       ...(json ? { response_format: { type: "json_object" as const } } : {}),
     });
     return response.choices[0]?.message.content ?? undefined;
   }
-  const gemini = getGemini();
-  if (!gemini) return undefined;
-  const response = await gemini.models.generateContent({
-    model: json ? "gemini-3-flash-preview" : "gemini-2.5-flash",
-    contents: prompt,
-    config: json
-      ? { responseMimeType: "application/json" }
-      : { thinkingConfig: { thinkingBudget: 0 } },
-  });
-  return response.text;
+  return undefined;
 }
 
 export async function detectLanguage(text: string): Promise<string> {

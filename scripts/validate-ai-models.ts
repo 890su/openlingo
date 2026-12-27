@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-const names = ["OPENAI_API_KEY", "GOOGLE_AI_API_KEY", "LLM_PROXY_API_KEY", "ADMIN_EMAILS"];
+const names = ["OPENAI_API_KEY", "GOOGLE_AI_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY", "LLM_PROXY_API_KEY", "ADMIN_EMAILS"];
 const original = names.map((name) => process.env[name]);
 
 try {
@@ -21,17 +21,29 @@ try {
   assert.equal(resolveUserModel("unknown-model", admin), "gpt-4o-mini");
 
   process.env.LLM_PROXY_API_KEY = "test-only-not-a-real-key";
-  assert.equal(resolveUserModel("claude-sonnet-4-6", regular), "claude-sonnet-4-6");
+  assert.equal(resolveUserModel("claude-sonnet-5-6", regular), "claude-sonnet-5-6");
   assert(!getModelsForUser(regular).some((model) => model.id === "claude-opus-4-6"));
   assert(getModelsForUser(admin).some((model) => model.id === "claude-opus-4-6"));
 
   delete process.env.OPENAI_API_KEY;
-  assert.equal(resolveUserModel("gpt-4o-mini", regular), "claude-sonnet-4-6");
+  assert.equal(resolveUserModel("gpt-4o-mini", regular), "claude-sonnet-5-6");
   delete process.env.LLM_PROXY_API_KEY;
   process.env.GOOGLE_AI_API_KEY = "test-only-not-a-real-key";
   assert.equal(getModelsForUser(admin).every((model) => model.provider === "google"), true);
-  assert.deepEqual(getModelsForUser(regular), []);
-  assert.equal(resolveUserModel(undefined, regular), undefined);
+  assert.equal(getModelsForUser(regular).every((model) => model.provider === "google"), true);
+  assert.equal(resolveUserModel(undefined, regular), "gemini-3.5-flash-lite");
+  assert.equal(resolveUserModel("claude-sonnet-4-6", regular), "gemini-3.5-flash-lite");
+  assert.equal(resolveUserModel("gemini-3.5-flash", regular), "gemini-3.5-flash");
+
+  process.env.OPENAI_API_KEY = "test-only-not-a-real-key";
+  process.env.ANTHROPIC_API_KEY = "test-only-not-a-real-key";
+  assert.equal(resolveUserModel(undefined, regular), "gemini-3.5-flash-lite",
+    "Gemini remains the default with all providers configured");
+  assert.equal(resolveUserModel("claude-sonnet-5-6", regular), "claude-sonnet-5-6");
+  delete process.env.GOOGLE_AI_API_KEY;
+  process.env.GEMINI_API_KEY = "test-only-not-a-real-key";
+  assert.equal(resolveUserModel(undefined, regular), "gemini-3.5-flash-lite",
+    "The GEMINI_API_KEY alias is supported");
 
   console.log("AI provider availability and model fallback checks passed");
 } finally {

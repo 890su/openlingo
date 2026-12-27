@@ -5,7 +5,7 @@ import { createAnthropic } from "@ai-sdk/anthropic";
 import { DEFAULT_AI_MODEL } from "../constants";
 
 const google = createGoogleGenerativeAI({
-  apiKey: process.env.GOOGLE_AI_API_KEY,
+  apiKey: process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY,
 });
 
 const openai = createOpenAI({
@@ -13,8 +13,8 @@ const openai = createOpenAI({
 });
 
 const anthropic = createAnthropic({
-  baseURL: process.env.LLM_PROXY_URL,
-  apiKey: process.env.LLM_PROXY_API_KEY,
+  baseURL: process.env.ANTHROPIC_BASE_URL || process.env.LLM_PROXY_URL,
+  apiKey: process.env.ANTHROPIC_API_KEY || process.env.LLM_PROXY_API_KEY,
 });
 
 const registry = createProviderRegistry({ google, openai, anthropic });
@@ -24,18 +24,13 @@ export const AVAILABLE_MODELS: {
   label: string;
   provider: string;
 }[] = [
-  { id: "gemini-3-flash-preview", label: "Gemini 3 Flash", provider: "google" },
-  { id: "gemini-3-pro-preview", label: "Gemini 3 Pro", provider: "google" },
-  {
-    id: "gemini-2.5-flash-lite",
-    label: "Gemini 2.5 Flash Lite",
-    provider: "google",
-  },
-  { id: "gpt-4o", label: "GPT-4o", provider: "openai" },
+  { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite", provider: "google" },
+  { id: "gemini-3.5-flash", label: "Gemini 3.5 Flash", provider: "google" },
   { id: "gpt-4o-mini", label: "GPT-4o Mini", provider: "openai" },
+  { id: "gpt-4o", label: "GPT-4o", provider: "openai" },
   {
-    id: "claude-sonnet-4-6",
-    label: "Claude Sonnet 4.6",
+    id: "claude-sonnet-5-6",
+    label: "Claude Sonnet 5.6",
     provider: "anthropic",
   },
   { id: "claude-opus-4-6", label: "Claude Opus 4.6", provider: "anthropic" },
@@ -43,14 +38,14 @@ export const AVAILABLE_MODELS: {
 
 /** Models available to regular (non-admin) users in the chat UI. */
 export const CHAT_AVAILABLE_MODELS = AVAILABLE_MODELS.filter(
-  (m) => m.provider === "openai" || m.id === "claude-sonnet-4-6",
+  (m) => m.provider === "google" || m.provider === "openai" || m.id === "claude-sonnet-5-6",
 );
 
 function isProviderConfigured(provider: string): boolean {
   switch (provider) {
     case "openai": return Boolean(process.env.OPENAI_API_KEY?.trim());
-    case "google": return Boolean(process.env.GOOGLE_AI_API_KEY?.trim());
-    case "anthropic": return Boolean(process.env.LLM_PROXY_API_KEY?.trim());
+    case "google": return Boolean((process.env.GOOGLE_AI_API_KEY || process.env.GEMINI_API_KEY)?.trim());
+    case "anthropic": return Boolean((process.env.ANTHROPIC_API_KEY || process.env.LLM_PROXY_API_KEY)?.trim());
     default: return false;
   }
 }
