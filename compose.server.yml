@@ -69,5 +69,18 @@ services:
       context: .
       target: checks
 
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.2
+    profiles: ["public"]
+    restart: unless-stopped
+    mem_limit: 128m
+    user: "${CLOUDFLARED_UID:-1000}:${CLOUDFLARED_GID:-1000}"
+    command: ["tunnel", "--no-autoupdate", "--config", "/etc/cloudflared/config.yml", "run"]
+    volumes:
+      - ./.cloudflared:/etc/cloudflared:ro
+    depends_on:
+      web:
+        condition: service_healthy
+
 volumes:
   pgdata:

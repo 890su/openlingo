@@ -1,0 +1,7 @@
+# Copy to .cloudflared/config.yml on the server and set the real tunnel UUID.
+tunnel: REPLACE_WITH_TUNNEL_UUID
+credentials-file: /etc/cloudflared/credentials.json
+ingress:
+  - hostname: lingo.sekond.pl
+    service: http://web:3000
+  - service: http_status:404

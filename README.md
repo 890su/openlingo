@@ -92,6 +92,21 @@ docker compose --env-file .env.server -f compose.server.yml ps
 Публичный ключ Turnstile встраивается при сборке — после его изменения пересоберите образ.
 `GET /api/health` проверяет соединение с базой.
 
+Публичный адрес OpenLingo: https://lingo.sekond.pl (Cloudflare Tunnel).
+Отдельный сервис `tunnel` в профиле `public` подключается к `web:3000` внутри Docker.
+Файл `.cloudflared/config.yml` и `credentials.json` находятся только на сервере;
+они исключены из Git и контекста сборки. Образец конфигурации — `cloudflared.example.yml`.
+Для HTTPS задайте `BETTER_AUTH_BASE_URL=https://lingo.sekond.pl` в `.env.server`.
+DNS-запись имени должна указывать на этот туннель. Существующие аккаунты и данные сохраняются.
+
+```sh
+docker compose --env-file .env.server -f compose.server.yml --profile public up -d --no-build web tunnel
+docker compose --env-file .env.server -f compose.server.yml logs --tail 30 tunnel
+```
+
+Контейнер туннеля читает конфигурацию от UID/GID 1000 по умолчанию;
+при другом владельце файлов задайте `CLOUDFLARED_UID` и `CLOUDFLARED_GID` в `.env.server`.
+
 Сборка и проверки контейнера требуют работающего Docker Engine; сама конфигурация не означает,
 что приложение уже развёрнуто. Первоначальный upstream-вариант запуска описан ниже.
 
