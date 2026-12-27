@@ -48,10 +48,46 @@ console.log(`Validated English and Polish lessons; ${polish.length} original Pol
 
 const programs = loadLearningPrograms();
 for (const { course, units } of programs) {
-  assert.equal(units.length, 6, "A practice program must contain six topics");
-  assert.equal(new Set(units.map(u => u.parsed.id)).size, 6);
+  const expectedUnits = course.targetLanguage === "pl" ? 11 : 6;
+  assert.equal(units.length, expectedUnits);
+  assert.equal(new Set(units.map(u => u.parsed.id)).size, expectedUnits);
   for (const { parsed: unit } of units) {
     assert.equal(unit.lessons.length, 2);
+    if (course.targetLanguage === "pl" && Number(unit.id?.slice(-2)) > 6) {
+      for (const lesson of unit.lessons) {
+        assert(lesson.description && lesson.description.length > 300);
+        assert.deepEqual(lesson.exercises.map(e => e.type), [
+          "matching-pairs", "multiple-choice", "multiple-choice", "multiple-choice",
+          "word-bank", "translation", "flashcard-review", "flashcard-review",
+        ]);
+        const translations = getLessonTranslations(lesson);
+        for (const exercise of lesson.exercises) {
+          for (const word of extractSrsWords(exercise)) {
+            assert(translations.get(word.trim().toLowerCase()), `Missing phrase translation: ${word}`);
+          }
+          if (exercise.type === "multiple-choice") {
+            assert.equal(new Set(exercise.choices).size, 3);
+            assert(exercise.choices[exercise.correctIndex]);
+          }
+          if (exercise.type === "word-bank") {
+            const tiles = [...exercise.words];
+            for (const word of exercise.answer) {
+              const index = tiles.indexOf(word);
+              assert(index >= 0, `Missing word tile: ${word}`);
+              tiles.splice(index, 1);
+            }
+            assert(tiles.length >= 2);
+            assert(exercise.noAudio?.includes("text"));
+          }
+          if (exercise.type === "translation") assert(exercise.noAudio?.includes("sentence"));
+          if (exercise.type === "flashcard-review") {
+            assert(exercise.front.includes("samoocena"));
+            assert(exercise.back.includes("Przykładowa odpowiedź"));
+          }
+        }
+      }
+      continue;
+    }
     for (const lesson of unit.lessons) {
       assert(lesson.description && lesson.description.length > 100, "Missing learner explanation");
       assert.deepEqual(lesson.exercises.map(e => e.type),
@@ -92,5 +128,6 @@ for (const { course, units } of programs) {
       }
     }
   }
-  console.log(`${course.courseTitle}: 6 topics, 12 lessons, 60 exercises; all review phrases translated.`);
+  const lessons = units.flatMap(u => u.parsed.lessons);
+  console.log(`${course.courseTitle}: ${units.length} topics, ${lessons.length} lessons, ${lessons.flatMap(l => l.exercises).length} exercises; all review phrases translated.`);
 }
