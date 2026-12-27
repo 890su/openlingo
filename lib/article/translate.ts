@@ -1,4 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
+import OpenAI from "openai";
+import { DEFAULT_AI_MODEL } from "../constants";
 import { getCefrGuidelines } from "./cefr-guidelines";
 import type { TranslationBlock } from "./types";
 
@@ -10,29 +12,43 @@ function getGemini() {
   return geminiClient;
 }
 
-export async function detectLanguage(text: string): Promise<string> {
+async function generateText(prompt: string, json = false): Promise<string | undefined> {
+  if (process.env.OPENAI_API_KEY) {
+    const response = await new OpenAI().chat.completions.create({
+      model: DEFAULT_AI_MODEL,
+      messages: [{ role: "user", content: prompt }],
+      ...(json ? { response_format: { type: "json_object" as const } } : {}),
+    });
+    return response.choices[0]?.message.content ?? undefined;
+  }
   const gemini = getGemini();
-  if (!gemini) return "Unknown";
+  if (!gemini) return undefined;
+  const response = await gemini.models.generateContent({
+    model: json ? "gemini-3-flash-preview" : "gemini-2.5-flash",
+    contents: prompt,
+    config: json
+      ? { responseMimeType: "application/json" }
+      : { thinkingConfig: { thinkingBudget: 0 } },
+  });
+  return response.text;
+}
+
+export async function detectLanguage(text: string): Promise<string> {
+  if (!process.env.OPENAI_API_KEY && !getGemini()) return "Unknown";
 
   const sample = text.slice(0, 500);
   const prompt = `Detect the language of the following text. Return ONLY the language name in English (e.g., "German", "French", "Spanish"). No explanation, just the language name.\n\nText:\n${sample}`;
 
   try {
-    const response = await gemini.models.generateContent({
-      model: "gemini-2.5-flash",
-      contents: prompt,
-      config: { thinkingConfig: { thinkingBudget: 0 } },
-    });
-
-    const detected = response.text?.trim();
+    const detected = (await generateText(prompt))?.trim();
     if (detected) {
       const normalized = detected.replace(/[^a-zA-Z]/g, "");
       return (
         normalized.charAt(0).toUpperCase() + normalized.slice(1).toLowerCase()
       );
     }
-  } catch (error) {
-    console.error("Language detection error:", error);
+  } catch {
+    console.error("Language detection failed");
   }
 
   return "Unknown";
@@ -44,8 +60,7 @@ export async function translateChunk(
   cefrLevel: string,
   options?: { returnCleanOriginal?: boolean },
 ): Promise<TranslationBlock> {
-  const gemini = getGemini();
-  if (!gemini) return { original: text, translated: text };
+  if (!process.env.OPENAI_API_KEY && !getGemini()) return { original: text, translated: text };
 
   const levelGuidelines = getCefrGuidelines(targetLanguage, cefrLevel);
   const returnCleanOriginal = options?.returnCleanOriginal ?? false;
@@ -109,13 +124,7 @@ INPUT:
 ${text}`;
 
   try {
-    const response = await gemini.models.generateContent({
-      model: "gemini-3-flash-preview",
-      contents: prompt,
-      config: { responseMimeType: "application/json" },
-    });
-
-    const content = response.text;
+    const content = await generateText(prompt, true);
     if (content) {
       try {
         const parsed = JSON.parse(content);
@@ -136,8 +145,8 @@ ${text}`;
         console.error("Failed to parse AI response as JSON");
       }
     }
-  } catch (error) {
-    console.error("Gemini translation error:", error);
+  } catch {
+    console.error("Article translation failed");
   }
 
   return { original: text, translated: text };

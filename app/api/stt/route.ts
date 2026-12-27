@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
+import { getSession } from "@/lib/auth-server";
 
 export async function POST(request: NextRequest) {
+  if (!(await getSession())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   if (!process.env.OPENAI_API_KEY) {
     return NextResponse.json({ error: "Speech recognition is not configured" }, { status: 503 });
   }

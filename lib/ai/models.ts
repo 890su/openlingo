@@ -2,6 +2,7 @@ import { createProviderRegistry } from "ai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { createOpenAI } from "@ai-sdk/openai";
 import { createAnthropic } from "@ai-sdk/anthropic";
+import { DEFAULT_AI_MODEL } from "../constants";
 
 const google = createGoogleGenerativeAI({
   apiKey: process.env.GOOGLE_AI_API_KEY,
@@ -42,8 +43,17 @@ export const AVAILABLE_MODELS: {
 
 /** Models available to regular (non-admin) users in the chat UI. */
 export const CHAT_AVAILABLE_MODELS = AVAILABLE_MODELS.filter(
-  (m) => m.id === "claude-sonnet-4-6",
+  (m) => m.provider === "openai" || m.id === "claude-sonnet-4-6",
 );
+
+function isProviderConfigured(provider: string): boolean {
+  switch (provider) {
+    case "openai": return Boolean(process.env.OPENAI_API_KEY?.trim());
+    case "google": return Boolean(process.env.GOOGLE_AI_API_KEY?.trim());
+    case "anthropic": return Boolean(process.env.LLM_PROXY_API_KEY?.trim());
+    default: return false;
+  }
+}
 
 /** Comma-separated list of admin emails loaded from env. */
 const ADMIN_EMAILS: string[] = (process.env.ADMIN_EMAILS ?? "")
@@ -58,12 +68,25 @@ export function isAdminEmail(email: string | null | undefined): boolean {
 
 /** Returns the model list appropriate for the given user email. */
 export function getModelsForUser(email: string | null | undefined) {
-  return isAdminEmail(email) ? AVAILABLE_MODELS : CHAT_AVAILABLE_MODELS;
+  const models = isAdminEmail(email) ? AVAILABLE_MODELS : CHAT_AVAILABLE_MODELS;
+  return models.filter((model) => isProviderConfigured(model.provider));
+}
+
+/** Old saved preferences must not route requests to an unconfigured provider. */
+export function resolveUserModel(
+  requested: string | null | undefined,
+  email: string | null | undefined,
+): string | undefined {
+  const models = getModelsForUser(email);
+  return (models.find((model) => model.id === requested)
+    ?? models.find((model) => model.id === DEFAULT_AI_MODEL)
+    ?? models[0])?.id;
 }
 
 export function getModel(id: string) {
-  const resolved =
-    AVAILABLE_MODELS.find((m) => m.id === id)?.provider + ":" + id;
+  const model = AVAILABLE_MODELS.find((m) => m.id === id);
+  if (!model) throw new Error("Unsupported AI model");
+  const resolved = model.provider + ":" + id;
   return registry.languageModel(
     resolved as Parameters<typeof registry.languageModel>[0],
   );

@@ -4,5 +4,6 @@ export {
   CHAT_AVAILABLE_MODELS,
   isAdminEmail,
   getModelsForUser,
+  resolveUserModel,
 } from "./models";
 export { createTools } from "./tools";

@@ -10,6 +10,7 @@ import { ThinkingMessage } from "./thinking-message";
 import { createConversation, saveMessages } from "@/lib/actions/chat";
 import { recordChatExerciseResult } from "@/lib/actions/srs";
 import { updatePreferredModel } from "@/lib/actions/preferences";
+import { DEFAULT_AI_MODEL } from "@/lib/constants";
 
 import type { Exercise } from "@/lib/content/types";
 import { useIsMobile } from "@/hooks/use-media-query";
@@ -38,7 +39,11 @@ export function ChatView({
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const [input, setInput] = useState("");
-  const [model, setModel] = useState(preferredModel);
+  const [model, setModel] = useState(() =>
+    availableModels.find((item) => item.id === preferredModel)?.id
+      ?? availableModels.find((item) => item.id === DEFAULT_AI_MODEL)?.id
+      ?? availableModels[0]?.id ?? "",
+  );
   const [isAtBottom, setIsAtBottom] = useState(true);
   const isMobile = useIsMobile();
   const isKeyboardOpen = useMobileKeyboardOpen();
@@ -59,7 +64,7 @@ export function ChatView({
     [effectiveLanguage, model],
   );
 
-  const { messages, sendMessage, status } = useChat({
+  const { messages, sendMessage, status, error } = useChat({
     transport,
     id: chatId,
     messages: initialMessages,
@@ -129,6 +134,7 @@ export function ChatView({
   useEffect(() => {
     if (
       initialPrompt &&
+      model &&
       !promptSent.current &&
       !initialMessages?.length &&
       language
@@ -136,7 +142,7 @@ export function ChatView({
       promptSent.current = true;
       sendMessage({ text: initialPrompt });
     }
-  }, [initialPrompt, initialMessages, language, sendMessage]);
+  }, [initialPrompt, initialMessages, language, model, sendMessage]);
 
   // Focus input on mount
   useEffect(() => {
@@ -158,7 +164,7 @@ export function ChatView({
   }, [input, adjustHeight]);
 
   function submitForm() {
-    if (!input.trim() || isLoading) return;
+    if (!input.trim() || isLoading || !model) return;
     sendMessage({ text: input.trim() });
     setInput("");
   }
@@ -279,6 +285,8 @@ export function ChatView({
       >
         <div className={`mb-1.5 justify-end ${isKeyboardOpen ? "hidden" : "flex"}`}>
           <select
+            aria-label="AI model"
+            disabled={!availableModels.length}
             value={model}
             onChange={(e) => {
               const value = e.target.value;
@@ -287,6 +295,7 @@ export function ChatView({
             }}
             className="rounded-lg border border-lingo-border bg-white px-2 py-1 text-xs text-lingo-text-light"
           >
+            {!availableModels.length && <option value="">AI not configured</option>}
             {availableModels.map((m) => (
               <option key={m.id} value={m.id}>
                 {m.label}
@@ -294,6 +303,13 @@ export function ChatView({
             ))}
           </select>
         </div>
+        {(!model || error) && (
+          <p role="alert" className="mb-2 px-2 text-sm text-lingo-text-light">
+            {!model
+              ? "The AI tutor is not configured yet."
+              : "The AI tutor could not respond. Please try again."}
+          </p>
+        )}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -330,7 +346,7 @@ export function ChatView({
           ) : (
             <button
               type="submit"
-              disabled={!input.trim()}
+              disabled={!input.trim() || !model}
               className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-lingo-green text-white transition-colors hover:bg-lingo-green/90 disabled:bg-lingo-gray disabled:text-lingo-text-light"
             >
               <svg

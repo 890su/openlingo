@@ -1,5 +1,5 @@
 import { streamText, convertToModelMessages, stepCountIs } from "ai";
-import { getModel, getModelsForUser, createTools } from "@/lib/ai";
+import { getModel, resolveUserModel, createTools } from "@/lib/ai";
 import { requireSession } from "@/lib/auth-server";
 import { langCodeToName, interpolateTemplate, SRS_REFERENCE } from "@/lib/prompts";
 import { getUserPromptTemplate } from "@/lib/actions/prompts";
@@ -9,19 +9,15 @@ import { EXERCISE_SYNTAX } from "@/lib/content/exercise-syntax";
 import { db } from "@/lib/db";
 import { userMemory } from "@/lib/db/schema";
 import { and, eq } from "drizzle-orm";
-import { DEFAULT_AI_MODEL } from "@/lib/constants";
-
-const DEFAULT_CHAT_MODEL = DEFAULT_AI_MODEL;
-
 export async function POST(req: Request) {
   const session = await requireSession();
   const { messages, language: lang, model: requestedModel } = await req.json();
 
   const language: string = lang || (await getTargetLanguage(session.user.id)) || "en";
-  const userModels = getModelsForUser(session.user.email);
-  const modelId = userModels.some((m) => m.id === requestedModel)
-    ? requestedModel
-    : DEFAULT_CHAT_MODEL;
+  const modelId = resolveUserModel(requestedModel, session.user.email);
+  if (!modelId) {
+    return Response.json({ error: "The AI tutor is not configured yet." }, { status: 503 });
+  }
   const target_language = langCodeToName[language] || language;
   const tools = createTools(session.user.id, language);
 
@@ -66,5 +62,7 @@ export async function POST(req: Request) {
     stopWhen: stepCountIs(7),
   });
 
-  return result.toUIMessageStreamResponse();
+  return result.toUIMessageStreamResponse({
+    onError: () => "The AI tutor could not respond. Please try again.",
+  });
 }

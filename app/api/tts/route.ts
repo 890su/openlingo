@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { generateSpeech } from "@/lib/tts";
 import { getAudio } from "@/lib/r2";
+import { getSession } from "@/lib/auth-server";
 
 export async function GET(request: NextRequest) {
   const key = request.nextUrl.searchParams.get("key");
@@ -22,6 +23,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!(await getSession())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
   if (!process.env.OPENAI_API_KEY || !process.env.R2_BUCKET_NAME) {
     return NextResponse.json({ error: "Speech synthesis is not configured" }, { status: 503 });
   }
