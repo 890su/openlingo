@@ -1,6 +1,7 @@
 import { generateObject } from "ai";
 import { z } from "zod";
 import { getModel } from "@/lib/ai/models";
+import { DEFAULT_GOOGLE_MODEL } from "@/lib/constants";
 import { db } from "@/lib/db";
 import { dictionaryWord, wordCache } from "@/lib/db/schema";
 import { and, eq } from "drizzle-orm";
@@ -114,7 +115,7 @@ export async function aiLookup(
     const promptTemplate = getDefaultTemplate("word-analysis");
     const prompt = interpolateTemplate(promptTemplate, { target_language, word });
 
-    const model = getModel("gemini-2.5-flash-lite");
+    const model = getModel(DEFAULT_GOOGLE_MODEL);
     const { object: analysis } = await generateObject({
       model,
       schema: wordAnalysisSchema,

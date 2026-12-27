@@ -9,6 +9,8 @@
     "lint": "eslint",
     "test:languages": "bun scripts/validate-languages.ts",
     "test:ai-models": "bun scripts/validate-ai-models.ts",
+    "test:polish-phrases": "bun scripts/validate-polish-phrases.ts",
+    "content:polish-phrases": "bun scripts/import-polish-phrases.ts",
     "content:practice": "bun scripts/import-learning-programs.ts",
     "db:generate": "bun --env-file=.env.local drizzle-kit generate",
     "db:migrate": "bun --env-file=.env.local scripts/migrate.ts",

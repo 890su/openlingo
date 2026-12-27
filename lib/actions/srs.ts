@@ -7,6 +7,15 @@ import { requireSession } from "@/lib/auth-server";
 import { calculateNextReview, type Quality, type CardStatus } from "@/lib/srs";
 import type { Exercise } from "@/lib/content/types";
 import { extractSrsWords } from "@/lib/srs-words";
+import { importPolishPhrases } from "@/lib/content/import-polish-phrases";
+import { revalidatePath } from "next/cache";
+
+export async function addPolishPhrasePack() {
+  const session = await requireSession();
+  const count = await importPolishPhrases([session.user.id]);
+  revalidatePath("/words");
+  return count;
+}
 
 export async function addWordToSrs(
   word: string,

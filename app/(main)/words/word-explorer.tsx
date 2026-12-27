@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useMemo, useTransition } from "react";
-import { bulkAddWordsToSrs, addWordToSrs, removeWordFromSrs, removeAllWordsFromSrs } from "@/lib/actions/srs";
+import { bulkAddWordsToSrs, addWordToSrs, removeWordFromSrs, removeAllWordsFromSrs, addPolishPhrasePack } from "@/lib/actions/srs";
 import { useRouter } from "next/navigation";
+import { WordsReview } from "@/components/word/words-review";
+import type { PolishPhraseCard } from "@/lib/content/polish-phrase-pack";
 
 interface Word {
   word: string;
@@ -74,11 +76,15 @@ export function WordExplorer({
   srsCards,
   srsStats,
   language,
+  phrasePack,
+  initialPhraseFilter,
 }: {
   words: Word[];
   srsCards: SrsCard[];
   srsStats: SrsStats;
   language: string;
+  phrasePack: PolishPhraseCard[];
+  initialPhraseFilter: boolean;
 }) {
   const [tab, setTab] = useState<Tab>("my-words");
 
@@ -86,7 +92,7 @@ export function WordExplorer({
     <div>
       {/* Header */}
       <div className="mb-6 text-center">
-        <h1 className="text-2xl font-black text-lingo-text">Words</h1>
+        <h1 className="text-2xl font-black text-lingo-text">{language === "pl" ? "Words — Polski" : "Words"}</h1>
         <p className="text-sm text-lingo-text-light mt-1">
           {words.length.toLocaleString()} words available
         </p>
@@ -124,7 +130,7 @@ export function WordExplorer({
       {tab === "all" ? (
         <AllWordsTab words={words} srsCards={srsCards} language={language} />
       ) : (
-        <MyWordsTab srsCards={srsCards} srsStats={srsStats} language={language} />
+        <MyWordsTab srsCards={srsCards} srsStats={srsStats} language={language} phrasePack={phrasePack} initialPhraseFilter={initialPhraseFilter} />
       )}
     </div>
   );
@@ -431,11 +437,18 @@ function MyWordsTab({
   srsCards,
   srsStats,
   language,
+  phrasePack,
+  initialPhraseFilter,
 }: {
   srsCards: SrsCard[];
   srsStats: SrsStats;
   language: string;
+  phrasePack: PolishPhraseCard[];
+  initialPhraseFilter: boolean;
 }) {
+  const [phrasesOnly, setPhrasesOnly] = useState(initialPhraseFilter);
+  const [reviewCards, setReviewCards] = useState<SrsCard[] | null>(null);
+  const [importError, setImportError] = useState("");
   const [filter, setFilter] = useState<SrsFilter>("all");
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -443,9 +456,12 @@ function MyWordsTab({
   const router = useRouter();
 
   const now = useMemo(() => new Date(), []);
+  const phraseWords = useMemo(() => new Set(phrasePack.map(item => item.word)), [phrasePack]);
+  const savedPhraseCount = srsCards.filter(card => phraseWords.has(card.word)).length;
 
   const filtered = useMemo(() => {
     let cards = srsCards;
+    if (phrasesOnly) cards = cards.filter(card => phraseWords.has(card.word));
 
     // Apply SRS filter using real status column
     switch (filter) {
@@ -475,10 +491,21 @@ function MyWordsTab({
     }
 
     return cards;
-  }, [srsCards, filter, search, now]);
+  }, [srsCards, filter, search, now, phrasesOnly, phraseWords]);
 
   const visible = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
+  const reviewable = filtered.filter(card => card.status === "new" || (card.nextReviewAt && new Date(card.nextReviewAt) <= now))
+    .sort((a, b) => Number(a.status === "new") - Number(b.status === "new") ||
+      new Date(a.nextReviewAt ?? a.createdAt).getTime() - new Date(b.nextReviewAt ?? b.createdAt).getTime());
+
+  function addPack() {
+    setImportError("");
+    startTransition(async () => {
+      try { await addPolishPhrasePack(); router.refresh(); }
+      catch { setImportError("Nie udało się dodać wyrażeń. Spróbuj ponownie."); }
+    });
+  }
 
   function handleRemove(card: SrsCard) {
     startTransition(async () => {
@@ -505,6 +532,25 @@ function MyWordsTab({
 
   return (
     <div>
+      {phrasePack.length > 0 && (
+        <div className="mb-4 rounded-xl border-2 border-lingo-border bg-lingo-card p-4">
+          <button type="button" aria-pressed={phrasesOnly} onClick={() => { setPhrasesOnly(value => !value); setVisibleCount(PAGE_SIZE); }}
+            className={`rounded-lg px-3 py-2 text-sm font-bold ${phrasesOnly ? "bg-lingo-blue text-white" : "text-lingo-blue"}`}>
+            Warianty i użycie · {savedPhraseCount}/{phrasePack.length}
+          </button>
+          <p className="mt-2 text-sm text-lingo-text-light">Wyrażenia z unitów 07–11. Otwórz kartę, aby porównać warianty i przykłady.</p>
+          {savedPhraseCount < phrasePack.length && <button type="button" disabled={isPending} onClick={addPack} className="mt-2 text-sm font-bold text-lingo-blue">Dodaj wyrażenia do Words</button>}
+          {importError && <p role="alert" className="mt-2 text-sm text-lingo-red">{importError}</p>}
+        </div>
+      )}
+      {reviewCards ? (
+        <WordsReview cards={reviewCards} language={language} phrasePack={phrasePack} onClose={() => { setReviewCards(null); router.refresh(); }} />
+      ) : (
+        <button type="button" disabled={!reviewable.length} onClick={() => setReviewCards(reviewable.slice(0, 20))}
+          className="mb-4 w-full rounded-xl bg-lingo-blue px-4 py-3 font-bold text-white disabled:opacity-50">
+          {language === "pl" ? "Powtórz teraz" : "Review now"} ({Math.min(20, reviewable.length)})
+        </button>
+      )}
       {/* Stats bar */}
       <div className="mb-4 grid grid-cols-4 gap-3">
         <div className="rounded-xl border-2 border-lingo-border bg-lingo-card p-3 text-center">
@@ -644,8 +690,8 @@ function SrsCardRow({
 
   return (
     <div className="rounded-xl border-2 border-lingo-border bg-lingo-card hover:border-lingo-gray-dark transition-colors">
-      <div
-        className="flex items-center gap-2 p-4 cursor-pointer"
+      <button type="button" aria-expanded={expanded}
+        className="flex w-full items-center gap-2 p-4 cursor-pointer text-left"
         onClick={() => setExpanded((e) => !e)}
       >
         <div className="flex-1 min-w-0">
@@ -654,7 +700,7 @@ function SrsCardRow({
               {card.word}
             </span>
             <span className="text-sm text-lingo-text-light truncate">
-              {card.translation}
+              {card.translation.split("\n")[0]}
             </span>
           </div>
         </div>
@@ -669,10 +715,11 @@ function SrsCardRow({
             {statusLabel}
           </span>
         </div>
-      </div>
+      </button>
 
       {expanded && (
         <div className="mx-4 mb-4 border-t border-lingo-border pt-3">
+          <p className="mb-4 whitespace-pre-line text-sm text-lingo-text">{card.translation}</p>
           <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
             <div>
               <span className="font-bold text-lingo-text-light">Interval</span>

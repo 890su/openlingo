@@ -30,6 +30,7 @@ import type { ParsedUnit, UnitLesson } from "./types";
  * ```
  */
 export function parseUnitMarkdown(raw: string): ParsedUnit {
+  raw = raw.replace(/\r\n/g, "\n");
   const { data: fm, content } = matter(raw);
 
   // Find all --- delimited lesson metadata blocks in the content
